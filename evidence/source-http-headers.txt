@@ -1,0 +1,19 @@
+Captured 2026-12-20 (HEAD before each bounded download; sizes verified again on the downloaded bytes).
+
+== https://api.worldbank.org/v2/en/indicator/SP.DYN.LE00.IN?downloadformat=csv
+HTTP/2 200
+content-type: application/zip
+content-length: 91360
+content-disposition: attachment; filename=API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.zip
+last-modified: Sun, 20 Dec 2026 19:48:37 GMT
+downloaded sha256: 456a6ec5ffcb62b5365105785db414eb05af02a4fcfdae821ad9ba9bad10472a (91360 bytes)
+
+== https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.CD?downloadformat=csv
+HTTP/2 200
+content-type: application/zip
+content-length: 147888
+content-disposition: attachment; filename=API_NY.GDP.PCAP.CD_DS2_en_csv_v2_433.zip
+last-modified: Sun, 20 Dec 2026 19:50:45 GMT
+downloaded sha256: 124c8e7a67a5b6973a1cc2ae3a5c30e33cdd28863b5ab3332a1e12731ce84e72 (147888 bytes)
+
+Both files state "Last Updated Date","2026-12-16" in their preamble (the WDI edition pinned by the build).

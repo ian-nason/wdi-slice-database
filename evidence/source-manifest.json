@@ -1,0 +1,37 @@
+{
+  "edition": "World Development Indicators, 'Last Updated Date' 2026-12-16 (stated inside both source files); bulk files retrieved 2026-12-20",
+  "source_page": "https://datatopics.worldbank.org/world-development-indicators/",
+  "files": {
+    "API_SP.DYN.LE00.IN_DS2_en_csv_v2.zip": {
+      "url": "https://api.worldbank.org/v2/en/indicator/SP.DYN.LE00.IN?downloadformat=csv",
+      "sha256": "456a6ec5ffcb62b5365105785db414eb05af02a4fcfdae821ad9ba9bad10472a",
+      "bytes": 91360,
+      "server_filename": "API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.zip",
+      "last_modified": "Sun, 20 Dec 2026 19:48:37 GMT",
+      "retrieved": "2026-12-20",
+      "members": {
+        "API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.csv": "3891999dda50fc87c748691bd2b8a59b8e16bfc8df17190a37386dd2ec58b136"
+      }
+    },
+    "API_NY.GDP.PCAP.CD_DS2_en_csv_v2.zip": {
+      "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.CD?downloadformat=csv",
+      "sha256": "124c8e7a67a5b6973a1cc2ae3a5c30e33cdd28863b5ab3332a1e12731ce84e72",
+      "bytes": 147888,
+      "server_filename": "API_NY.GDP.PCAP.CD_DS2_en_csv_v2_433.zip",
+      "last_modified": "Sun, 20 Dec 2026 19:50:45 GMT",
+      "retrieved": "2026-12-20"
+    }
+  },
+  "scope_note": "Fresh scoped selection: the lost artifact's exact two series were not recorded. SP.DYN.LE00.IN and NY.GDP.PCAP.CD chosen as defensible, widely used series and documented as new scope. Full published year range 1960-2025, all 266 entities, dense grid.",
+  "rights_evidence": {
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets",
+    "also": "https://datacatalog.worldbank.org/public-licenses",
+    "permits": "copying, redistribution and adaptation (derivative databases) with attribution, per CC BY 4.0; the WDI dataset is listed by the World Bank under CC BY 4.0",
+    "required_attribution": "World Development Indicators, The World Bank. License: CC BY 4.0.",
+    "date_checked": "2026-12-20"
+  },
+  "implementation_note": "Fresh implementation; no byte reproduction of the lost artifact is claimed. Reconciliation to its recorded figures: evidence/lost-artifact-reconciliation.json.",
+  "download_protocol": "HEAD (size/type/mtime) -> bounded streamed download (<1 GiB) with SHA-256 -> member inventory + per-member SHA-256, 2026-12-20. Note: the World Bank regenerates these bulk files (version suffix _372/_433 and Last-Modified change); the pinned hashes freeze this build's edition."
+}

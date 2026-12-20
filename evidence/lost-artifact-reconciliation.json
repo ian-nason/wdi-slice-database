@@ -1,0 +1,29 @@
+{
+  "recorded_lost_artifact": {
+    "rows": 13300,
+    "entities": 266,
+    "aggregates": 49,
+    "nulls": 490,
+    "true_zeros": 5,
+    "series": "two (exact selection not recorded)"
+  },
+  "this_rebuild": {
+    "observations_rows": 35112,
+    "entities": 266,
+    "aggregates": 49,
+    "nulls": 3105,
+    "true_zeros": 0,
+    "series": ["SP.DYN.LE00.IN", "NY.GDP.PCAP.CD"],
+    "years": "1960-2025 (66), dense long format"
+  },
+  "agreement": [
+    "266 entities: exact match",
+    "49 aggregates: exact match (48 empty-Region metadata rows + INX 'Not classified')",
+    "null vs true-zero semantics preserved identically (NULL = not reported, 0.0 = reported zero)"
+  ],
+  "divergence": [
+    "rows 35112 vs 13300: 13300 most plausibly = one indicator x 266 entities x 50 years (266*50=13300) or two series x 25 years long-form (266*25*2); the lost scope was not recorded. This rebuild deliberately takes the full published range for both series, dense, and documents the choice.",
+    "nulls 3105 vs 490: scope-dependent (different series/year coverage).",
+    "true zeros 0 vs 5: neither chosen series contains a reported zero in 1960-2025; the recorded five zeros imply the lost selection included at least one different series. The zero/null distinction remains structurally preserved and is counted by the build gate."
+  ]
+}

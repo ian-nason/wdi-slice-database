@@ -1,0 +1,60 @@
+{
+  "baseline": {
+    "aggregates": 49,
+    "countries": 217,
+    "entities": 266,
+    "observations": 35112,
+    "series": 2,
+    "years": 66
+  },
+  "edition": {
+    "retrieved": "2026-12-20",
+    "wdi_last_updated": "2026-12-16"
+  },
+  "observed": {
+    "aggregates": 49,
+    "countries": 217,
+    "entities": 266,
+    "null_values": 3105,
+    "observations": 35112,
+    "series": 2,
+    "true_zero_values": 0,
+    "years": 66
+  },
+  "reconciled": true,
+  "rights": {
+    "attribution": "World Development Indicators, The World Bank (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)",
+    "date_checked": "2026-12-20",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets"
+  },
+  "scope_note": "Fresh scoped selection: the lost artifact's exact two series were not recorded; SP.DYN.LE00.IN and NY.GDP.PCAP.CD chosen and documented as new scope.",
+  "sources": {
+    "NY.GDP.PCAP.CD": {
+      "member_sha256": {
+        "API_NY.GDP.PCAP.CD_DS2_en_csv_v2_433.csv": "d03fa7164e99fccba10062a9fa0238731cbd89ebecbba8558a42eecc0f0ddfe3",
+        "Metadata_Country_API_NY.GDP.PCAP.CD_DS2_en_csv_v2_433.csv": "eb2b248a5a2dd23d0238b210475ca8a3753d0ae7b1207828c7db377c592880a1",
+        "Metadata_Indicator_API_NY.GDP.PCAP.CD_DS2_en_csv_v2_433.csv": "9e0aa8d718f1ca87d7ae7371878640a6bb4998c14f923d8acdf2004df966f737"
+      },
+      "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.CD?downloadformat=csv",
+      "zip_bytes": 147888,
+      "zip_sha256": "124c8e7a67a5b6973a1cc2ae3a5c30e33cdd28863b5ab3332a1e12731ce84e72"
+    },
+    "SP.DYN.LE00.IN": {
+      "member_sha256": {
+        "API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.csv": "3891999dda50fc87c748691bd2b8a59b8e16bfc8df17190a37386dd2ec58b136",
+        "Metadata_Country_API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.csv": "eb2b248a5a2dd23d0238b210475ca8a3753d0ae7b1207828c7db377c592880a1",
+        "Metadata_Indicator_API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.csv": "061f2bcbe93612e9c6e64f8d3323947fd50616c09859bca0dbee0e271af6ba2d"
+      },
+      "url": "https://api.worldbank.org/v2/en/indicator/SP.DYN.LE00.IN?downloadformat=csv",
+      "zip_bytes": 91360,
+      "zip_sha256": "456a6ec5ffcb62b5365105785db414eb05af02a4fcfdae821ad9ba9bad10472a"
+    }
+  },
+  "table_rows": {
+    "entities": 266,
+    "observations": 35112,
+    "series": 2
+  }
+}

@@ -1,0 +1,39 @@
+repo: Nason/wdi-slice-database
+file: wdi-slice.duckdb
+pretty_name: World Development Indicators two-series slice (life expectancy + GDP per capita)
+license: cc-by-4.0
+tags: [world-bank, wdi, development, economics, life-expectancy, gdp, countries, public-data, duckdb]
+size_category: 10K<n<100K
+alias: wdi
+intro: |
+  Two widely used World Development Indicators series -- SP.DYN.LE00.IN (life
+  expectancy at birth, total, years) and NY.GDP.PCAP.CD (GDP per capita,
+  current US$) -- for all 266 WDI reporting entities (217 countries/economies
+  plus 49 aggregates, flagged via entities.is_aggregate), full published year
+  range 1960-2025, WDI edition of 2026-12-16. The observations table is a
+  dense 266 x 66 x 2 grid (35,112 rows): NULL = not reported in the source,
+  0.0 = true reported zero; nothing imputed or dropped. wb_code is the World
+  Bank 3-letter code (not guaranteed ISO 3166-1 alpha-3: Kosovo XKX, Channel
+  Islands CHI, aggregate codes like WLD). The original datapond WDI slice is
+  unrecoverable and its exact series were not recorded; this is a documented
+  fresh scoped selection (266 entities and 49 aggregates match the recorded
+  figures exactly).
+quick_start_sql: |
+  SELECT e.entity_name,
+         max(value) FILTER (series_code = 'SP.DYN.LE00.IN') AS life_exp,
+         max(value) FILTER (series_code = 'NY.GDP.PCAP.CD') AS gdp_pc
+  FROM wdi.observations o JOIN wdi.entities e USING (wb_code)
+  WHERE year = 2023 AND NOT e.is_aggregate
+  GROUP BY e.entity_name ORDER BY gdp_pc DESC NULLS LAST LIMIT 10;
+footer: |
+  Source: World Bank bulk-download CSVs for the two series
+  (https://api.worldbank.org/v2/en/indicator/<code>?downloadformat=csv),
+  WDI "Last Updated Date" 2026-12-16, retrieved 2026-12-20. Zip SHA-256:
+  456a6ec5ffcb62b5365105785db414eb05af02a4fcfdae821ad9ba9bad10472a (SP.DYN.LE00.IN),
+  124c8e7a67a5b6973a1cc2ae3a5c30e33cdd28863b5ab3332a1e12731ce84e72 (NY.GDP.PCAP.CD).
+  License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); terms:
+  https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets, checked
+  2026-12-20. Required attribution: World Development Indicators, The World
+  Bank. License: CC BY 4.0. This redistribution is not endorsed by The World
+  Bank. Build pipeline and documentation:
+  https://github.com/ian-nason/wdi-slice-database
