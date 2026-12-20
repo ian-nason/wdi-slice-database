@@ -1,0 +1,98 @@
+{
+  "attach_file": "wdi-slice.duckdb",
+  "build": {
+    "built_at": "2026-12-20T21:12:50Z",
+    "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db data/wdi-slice.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --dataset-id wdi-slice --source-manifest evidence/source-manifest.json --data-date-range 1960-2025 --manifest-out evidence/release-manifest.json",
+    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+    "git_commit": "c1c7195f8b8af98a00375120f6c934ed0a493636"
+  },
+  "coverage": {
+    "data_date_range": "1960-2025"
+  },
+  "dataset_id": "wdi-slice",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 3682304,
+      "name": "wdi-slice.duckdb",
+      "role": "database",
+      "sha256": "082a2277db0672e7fc2304f58262b8666cecb462c989c9ca1afee1339e093d38"
+    },
+    {
+      "bytes": 1925,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "9307f6e2e964de3e6947e8b290de87ae4bef3f74bbd48054cc7b1296d6ff9714"
+    }
+  ],
+  "hf_repo": "Nason/wdi-slice-database",
+  "manifest_version": 1,
+  "rights": {
+    "license": "cc-by-4.0",
+    "license_link": null,
+    "license_name": null
+  },
+  "schema": {
+    "table_rows": {
+      "entities": 266,
+      "observations": 35112,
+      "series": 2
+    },
+    "tables": 3,
+    "total_rows": 35380
+  },
+  "sources": {
+    "download_protocol": "HEAD (size/type/mtime) -> bounded streamed download (<1 GiB) with SHA-256 -> member inventory + per-member SHA-256, 2026-12-20. Note: the World Bank regenerates these bulk files (version suffix _372/_433 and Last-Modified change); the pinned hashes freeze this build's edition.",
+    "edition": "World Development Indicators, 'Last Updated Date' 2026-12-16 (stated inside both source files); bulk files retrieved 2026-12-20",
+    "files": {
+      "API_NY.GDP.PCAP.CD_DS2_en_csv_v2.zip": {
+        "bytes": 147888,
+        "last_modified": "Sun, 20 Dec 2026 19:50:45 GMT",
+        "retrieved": "2026-12-20",
+        "server_filename": "API_NY.GDP.PCAP.CD_DS2_en_csv_v2_433.zip",
+        "sha256": "124c8e7a67a5b6973a1cc2ae3a5c30e33cdd28863b5ab3332a1e12731ce84e72",
+        "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.PCAP.CD?downloadformat=csv"
+      },
+      "API_SP.DYN.LE00.IN_DS2_en_csv_v2.zip": {
+        "bytes": 91360,
+        "last_modified": "Sun, 20 Dec 2026 19:48:37 GMT",
+        "members": {
+          "API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.csv": "3891999dda50fc87c748691bd2b8a59b8e16bfc8df17190a37386dd2ec58b136"
+        },
+        "retrieved": "2026-12-20",
+        "server_filename": "API_SP.DYN.LE00.IN_DS2_en_csv_v2_372.zip",
+        "sha256": "456a6ec5ffcb62b5365105785db414eb05af02a4fcfdae821ad9ba9bad10472a",
+        "url": "https://api.worldbank.org/v2/en/indicator/SP.DYN.LE00.IN?downloadformat=csv"
+      }
+    },
+    "implementation_note": "Fresh implementation; no byte reproduction of the lost artifact is claimed. Reconciliation to its recorded figures: evidence/lost-artifact-reconciliation.json.",
+    "rights_evidence": {
+      "also": "https://datacatalog.worldbank.org/public-licenses",
+      "date_checked": "2026-12-20",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permits": "copying, redistribution and adaptation (derivative databases) with attribution, per CC BY 4.0; the WDI dataset is listed by the World Bank under CC BY 4.0",
+      "required_attribution": "World Development Indicators, The World Bank. License: CC BY 4.0.",
+      "terms_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets"
+    },
+    "scope_note": "Fresh scoped selection: the lost artifact's exact two series were not recorded. SP.DYN.LE00.IN and NY.GDP.PCAP.CD chosen as defensible, widely used series and documented as new scope. Full published year range 1960-2025, all 266 entities, dense grid.",
+    "source_page": "https://datatopics.worldbank.org/world-development-indicators/"
+  },
+  "verified": {
+    "data_revision": "43356c577520d609027f9e428f01621669f47f46",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "release-manifest.json": "git-blob-sha1",
+      "wdi-slice.duckdb": "lfs-sha256"
+    },
+    "revision": "7687b14f14a3236ed0781bbd0d0f80c759f7557d",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/README.md",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/release-manifest.json",
+      "wdi-slice.duckdb": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/wdi-slice.duckdb"
+    },
+    "verified_at": "2026-12-20T21:12:52Z"
+  }
+}
