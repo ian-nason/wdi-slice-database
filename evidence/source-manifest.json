@@ -1,5 +1,5 @@
 {
-  "edition": "World Development Indicators, 'Last Updated Date' 2026-12-16 (stated inside both source files); bulk files retrieved 2026-12-20",
+  "edition": "World Development Indicators, 'Last Updated Date' 2026-12-16 (stated inside all three source files); first two bulk files retrieved 2026-12-20, NY.GDP.MKTP.KD.ZG retrieved 2026-12-21",
   "source_page": "https://datatopics.worldbank.org/world-development-indicators/",
   "files": {
     "API_SP.DYN.LE00.IN_DS2_en_csv_v2.zip": {
@@ -20,9 +20,20 @@
       "server_filename": "API_NY.GDP.PCAP.CD_DS2_en_csv_v2_433.zip",
       "last_modified": "Sun, 20 Dec 2026 19:50:45 GMT",
       "retrieved": "2026-12-20"
+    },
+    "API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2.zip": {
+      "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG?downloadformat=csv",
+      "sha256": "bb44debf30be3006cd9850e2c5068f16e5ae37cc9ef7344606cfcb7fead0d52f",
+      "bytes": 140959,
+      "server_filename": "API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2_10984.zip",
+      "last_modified": "Sun, 20 Dec 2026 19:43:59 GMT",
+      "retrieved": "2026-12-21T03:02:30Z",
+      "members": {
+        "API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2_10984.csv": "19e76b1886a8dd967976c7612d3569b9b87466c1cade648df42f9473f78168c5"
+      }
     }
   },
-  "scope_note": "Fresh scoped selection: the lost artifact's exact two series were not recorded. SP.DYN.LE00.IN and NY.GDP.PCAP.CD chosen as defensible, widely used series and documented as new scope. Full published year range 1960-2025, all 266 entities, dense grid.",
+  "scope_note": "Three series. SP.DYN.LE00.IN + NY.GDP.PCAP.CD (1960-2025) are the 2026-12-20 rebuild's coverage, preserved unchanged. NY.GDP.MKTP.KD.ZG added 2026-12-21 after the original artifact's handoff was recovered (original scope: NY.GDP.PCAP.CD + NY.GDP.MKTP.KD.ZG, 2000-2024); the view original_scope_2000_2024 exposes that scope. Full published year range 1960-2025, all 266 entities, dense grid.",
   "rights_evidence": {
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -32,6 +43,6 @@
     "required_attribution": "World Development Indicators, The World Bank. License: CC BY 4.0.",
     "date_checked": "2026-12-20"
   },
-  "implementation_note": "Fresh implementation; no byte reproduction of the lost artifact is claimed. Reconciliation to its recorded figures: evidence/lost-artifact-reconciliation.json.",
+  "implementation_note": "The 2026-12-20 rebuild was a fresh implementation; no byte reproduction of the original artifact is claimed. The original scope is now recovered and reconciled: evidence/lost-artifact-reconciliation.json.",
   "download_protocol": "HEAD (size/type/mtime) -> bounded streamed download (<1 GiB) with SHA-256 -> member inventory + per-member SHA-256, 2026-12-20. Note: the World Bank regenerates these bulk files (version suffix _372/_433 and Last-Modified change); the pinned hashes freeze this build's edition."
 }

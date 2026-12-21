@@ -17,3 +17,13 @@ last-modified: Sun, 20 Dec 2026 19:50:45 GMT
 downloaded sha256: 124c8e7a67a5b6973a1cc2ae3a5c30e33cdd28863b5ab3332a1e12731ce84e72 (147888 bytes)
 
 Both files state "Last Updated Date","2026-12-16" in their preamble (the WDI edition pinned by the build).
+
+== https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG?downloadformat=csv (retrieved 2026-12-21T03:02:30Z)
+HTTP/2 200
+content-type: application/zip
+content-length: 140959
+content-disposition: attachment; filename=API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2_10984.zip
+last-modified: Sun, 20 Dec 2026 19:43:59 GMT
+downloaded sha256: bb44debf30be3006cd9850e2c5068f16e5ae37cc9ef7344606cfcb7fead0d52f (140959 bytes)
+
+The file states "Last Updated Date","2026-12-16" in its preamble -- the same WDI edition as the two 2026-12-20 zips.

@@ -3,22 +3,30 @@
     "aggregates": 49,
     "countries": 217,
     "entities": 266,
-    "observations": 35112,
-    "series": 2,
+    "observations": 52668,
+    "original_scope_rows": 13300,
+    "series": 3,
     "years": 66
   },
   "edition": {
-    "retrieved": "2026-12-20",
+    "retrieved": {
+      "NY.GDP.MKTP.KD.ZG": "2026-12-21",
+      "NY.GDP.PCAP.CD": "2026-12-20",
+      "SP.DYN.LE00.IN": "2026-12-20"
+    },
     "wdi_last_updated": "2026-12-16"
   },
   "observed": {
     "aggregates": 49,
     "countries": 217,
     "entities": 266,
-    "null_values": 3105,
-    "observations": 35112,
-    "series": 2,
-    "true_zero_values": 0,
+    "null_values": 6261,
+    "observations": 52668,
+    "original_scope_nulls": 490,
+    "original_scope_rows": 13300,
+    "original_scope_true_zeros": 6,
+    "series": 3,
+    "true_zero_values": 17,
     "years": 66
   },
   "reconciled": true,
@@ -29,8 +37,18 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "terms_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets"
   },
-  "scope_note": "Fresh scoped selection: the lost artifact's exact two series were not recorded; SP.DYN.LE00.IN and NY.GDP.PCAP.CD chosen and documented as new scope.",
+  "scope_note": "Three series. SP.DYN.LE00.IN + NY.GDP.PCAP.CD (1960-2025) are the 2026-12-20 rebuild's coverage, preserved unchanged. NY.GDP.MKTP.KD.ZG was added 2026-12-21 after the original artifact's handoff was recovered; the view original_scope_2000_2024 exposes the original two-series 2000-2024 scope (NY.GDP.PCAP.CD + NY.GDP.MKTP.KD.ZG).",
   "sources": {
+    "NY.GDP.MKTP.KD.ZG": {
+      "member_sha256": {
+        "API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2_10984.csv": "19e76b1886a8dd967976c7612d3569b9b87466c1cade648df42f9473f78168c5",
+        "Metadata_Country_API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2_10984.csv": "98f1d08f5e65f1a4a744b6c7c7b164c46a905b93fdbf580b8e10ca58cd542909",
+        "Metadata_Indicator_API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2_10984.csv": "7edff49900f9e10ffd2136d97a7adffc6d156904d6b8dbabf592741b64ea591e"
+      },
+      "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG?downloadformat=csv",
+      "zip_bytes": 140959,
+      "zip_sha256": "bb44debf30be3006cd9850e2c5068f16e5ae37cc9ef7344606cfcb7fead0d52f"
+    },
     "NY.GDP.PCAP.CD": {
       "member_sha256": {
         "API_NY.GDP.PCAP.CD_DS2_en_csv_v2_433.csv": "d03fa7164e99fccba10062a9fa0238731cbd89ebecbba8558a42eecc0f0ddfe3",
@@ -54,7 +72,8 @@
   },
   "table_rows": {
     "entities": 266,
-    "observations": 35112,
-    "series": 2
+    "observations": 52668,
+    "original_scope_2000_2024": 13300,
+    "series": 3
   }
 }

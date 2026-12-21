@@ -7,9 +7,17 @@ import build_database as b  # noqa: E402
 
 
 def test_baseline_arithmetic():
-    assert b.BASELINE["observations"] == 266 * 2 * 66
+    assert b.BASELINE["observations"] == 266 * 3 * 66
     assert b.BASELINE["aggregates"] + b.BASELINE["countries"] == b.BASELINE["entities"]
     assert b.YEAR_MIN == 1960 and b.YEAR_MAX == 2025
+
+
+def test_original_scope_matches_recovered_handoff():
+    # The recovered handoff records: NY.GDP.PCAP.CD + NY.GDP.MKTP.KD.ZG,
+    # 2000-2024, 266 entities, 13,300 dense rows.
+    assert set(b.ORIGINAL_SCOPE_SERIES) == {"NY.GDP.PCAP.CD", "NY.GDP.MKTP.KD.ZG"}
+    assert b.ORIGINAL_SCOPE_YEARS == (2000, 2024)
+    assert b.BASELINE["original_scope_rows"] == 13300
 
 
 def test_sources_pinned():

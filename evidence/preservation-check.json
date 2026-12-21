@@ -1,0 +1,10 @@
+{
+  "comparison": "published revision 7687b14f14a3236ed0781bbd0d0f80c759f7557d wdi-slice.duckdb vs this build",
+  "method": "DuckDB set-difference (EXCEPT, null-safe) both directions",
+  "observations_published_rows": 35112,
+  "observations_set_difference_rows": 0,
+  "entities_set_difference_rows": 0,
+  "series_published_rows_missing_from_new": 0,
+  "conclusion": "every previously published row is preserved exactly; this release only adds the NY.GDP.MKTP.KD.ZG series rows, one series row, and the original_scope_2000_2024 view",
+  "checked": "2026-12-21"
+}
