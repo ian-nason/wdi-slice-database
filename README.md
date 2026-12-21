@@ -17,29 +17,13 @@ The two series:
 - `SP.DYN.LE00.IN` — Life expectancy at birth, total (**years**)
 - `NY.GDP.PCAP.CD` — GDP per capita (**current US$**)
 
-## Scope note: a documented fresh selection
-
-The original datapond WDI slice is unrecoverable and **the exact series it
-carried were not recorded**. This is a fresh, scoped selection of two
-defensible, widely used WDI series; no reproduction of the original series
-choice is claimed.
-
-### Reconciliation to the lost artifact's recorded figures
-
-| Recorded (lost artifact) | This rebuild | Verdict |
-|---|---|---|
-| 266 entities | 266 entities | **exact match** |
-| 49 aggregates | 49 aggregates (48 empty-Region metadata rows + `INX` "Not classified") | **exact match** |
-| 13,300 rows | 35,112 observation rows | not comparable: 13,300 most plausibly means one indicator × 266 entities × 50 years (266 × 50 = 13,300), or two series × 25 years in long form; the exact scope was not recorded. This rebuild deliberately takes the **full published range (66 years) for both series, dense**, and documents that choice. |
-| 490 nulls | 3,105 nulls | scope-dependent (see above); the null-preservation semantics are identical |
-| 5 true zeros | 0 true zeros | neither chosen series contains a reported zero anywhere in 1960–2025; the zero/null distinction is still structurally preserved and gate-checked. The original's five zeros imply at least one different series was in the lost selection. |
-
 ## Semantics (deliberate)
 
 - **Dense grid.** One `observations` row exists for every entity × year ×
   series combination. A missing source cell is a row with `value NULL`
   ("not reported"); `0.0` is a true reported zero. Nothing is imputed or
-  dropped.
+  dropped. Neither series contains a reported zero anywhere in 1960–2025;
+  the zero/null distinction is still structurally preserved and gate-checked.
 - **Aggregates are distinguishable.** `entities.is_aggregate` is `true` for
   the 48 World Bank groupings whose `Region` is empty in the source country
   metadata (World, income groups, regional aggregates, …) and for `INX`
