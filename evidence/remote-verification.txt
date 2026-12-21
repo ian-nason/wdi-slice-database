@@ -1,25 +1,12 @@
-Remote verification at the pinned release revision 7687b14f14a3236ed0781bbd0d0f80c759f7557d
-(Nason/wdi-slice-database), 2026-12-20.
+Remote verification at the pinned release revision (anonymous, no Authorization header)
+Revision: 9848efc9195813bdeedf5c980164c7ee431ec9df (data commit dbced26c33e10ae7d403c3ff57d6e36c6b7ca869)
+Date: 2026-12-21
 
-1) Exact-identity publication verification (datapond-build 0.1.5 publish_release):
-   Verified release 7687b14f14a3236ed0781bbd0d0f80c759f7557d of Nason/wdi-slice-database
-   (DICTIONARY.md [git-blob-sha1], README.md [git-blob-sha1],
-    release-manifest.json [git-blob-sha1], wdi-slice.duckdb [lfs-sha256])
-   wdi-slice.duckdb sha256 082a2277db0672e7fc2304f58262b8666cecb462c989c9ca1afee1339e093d38 (3,682,304 B)
-
-2) Anonymous ranged request (no Authorization header), both pinned URLs -> HTTP 206:
-   206 .../resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/wdi-slice.duckdb
-   206 .../resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/DICTIONARY.md
-
-3) Direct DuckDB httpfs ATTACH at the pinned revision (duckdb 1.5.1):
-   _metadata: entities 266, observations 35112, series 2; 49 aggregates flagged
-
-4) Released Python client datapond 0.1.8 (PyPI), local registry override:
-   datapond.connect("wdi-slice") -> Connected, 3 tables;
-   SELECT count(*) FROM "wdi-slice".observations = 35,112
-   datapond.download("wdi-slice") -> 3,682,304 B local file, count verified 35,112
-   datapond.describe("wdi-slice") prints all three data tables.
-
-5) Released R client datapond-r 0.1.1 (Rscript, conda env datapond-r), registry override:
-   dp_connect("wdi-slice") -> observations 35,112; aggregates 49
-   dp_describe("wdi-slice") prints all three data tables.
+1. Anonymous HTTP range request (bytes 0-99) on the attach URL: 206 Partial Content.
+2. Anonymous GET on the DICTIONARY.md URL: 200 after the standard CDN redirect.
+3. Anonymous direct DuckDB httpfs ATTACH at the pinned revision:
+   - observations: 52,668
+   - original_scope_2000_2024 view: 13,300 rows, 490 NULL values
+   - series: NY.GDP.MKTP.KD.ZG (annual %), NY.GDP.PCAP.CD (current US$), SP.DYN.LE00.IN (years)
+   - entities with is_aggregate: 49
+All checks passed 2026-12-21.

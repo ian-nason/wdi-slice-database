@@ -1,29 +1,57 @@
 {
-  "recorded_lost_artifact": {
+  "original_artifact_scope_recovered": {
+    "source": "recovered Page handoff 'wdi' (page_628d1f10f3b88191b5d02185cefe358d, exported 2026-12-20)",
+    "series": ["NY.GDP.PCAP.CD", "NY.GDP.MKTP.KD.ZG"],
+    "years": "2000-2024",
     "rows": 13300,
     "entities": 266,
     "aggregates": 49,
-    "nulls": 490,
+    "countries_or_economies": 217,
+    "explicit_nulls": 490,
     "true_zeros": 5,
-    "series": "two (exact selection not recorded)"
+    "per_indicator": {
+      "NY.GDP.PCAP.CD": {"rows": 6650, "explicit_null": 208, "zero": 0},
+      "NY.GDP.MKTP.KD.ZG": {"rows": 6650, "explicit_null": 282, "zero": 5}
+    },
+    "edition": "World Bank API source 2, data lastupdated 2026-11-11 (acquired 2026-12-06)",
+    "note": "Edition-specific controls, not numbers to force onto revised data."
   },
-  "this_rebuild": {
-    "observations_rows": 35112,
+  "this_release": {
+    "observations_rows": 52668,
+    "series": ["SP.DYN.LE00.IN", "NY.GDP.PCAP.CD", "NY.GDP.MKTP.KD.ZG"],
+    "years": "1960-2025 (66), dense long format",
     "entities": 266,
     "aggregates": 49,
-    "nulls": 3105,
-    "true_zeros": 0,
-    "series": ["SP.DYN.LE00.IN", "NY.GDP.PCAP.CD"],
-    "years": "1960-2025 (66), dense long format"
+    "original_scope_view": {
+      "name": "original_scope_2000_2024",
+      "rows": 13300,
+      "explicit_nulls": 490,
+      "true_zeros": 6,
+      "per_indicator": {
+        "NY.GDP.PCAP.CD": {"rows": 6650, "explicit_null": 208, "zero": 0},
+        "NY.GDP.MKTP.KD.ZG": {"rows": 6650, "explicit_null": 282, "zero": 6}
+      },
+      "true_zero_cells": [
+        "NY.GDP.MKTP.KD.ZG/ASM/2011", "NY.GDP.MKTP.KD.ZG/DEU/2024",
+        "NY.GDP.MKTP.KD.ZG/NRU/2005", "NY.GDP.MKTP.KD.ZG/NRU/2010",
+        "NY.GDP.MKTP.KD.ZG/NRU/2022", "NY.GDP.MKTP.KD.ZG/TUV/2023"
+      ]
+    },
+    "edition": "World Bank bulk CSV zips, WDI Last Updated Date 2026-12-16"
   },
-  "agreement": [
-    "266 entities: exact match",
-    "49 aggregates: exact match (48 empty-Region metadata rows + INX 'Not classified')",
+  "scope_history": [
+    "The original datapond wdi-slice carried NY.GDP.PCAP.CD + NY.GDP.MKTP.KD.ZG, 2000-2024 (recovered handoff).",
+    "The 2026-12-20 rebuild shipped SP.DYN.LE00.IN + NY.GDP.PCAP.CD, 1960-2025, before the handoff was recovered; that is a NEW scope, retained in full.",
+    "This release adds NY.GDP.MKTP.KD.ZG and the original_scope_2000_2024 view, fulfilling the original pair; all previously published rows are preserved exactly (verified by set-difference against the published revision: 0 differing rows in observations/entities/series)."
+  ],
+  "agreement_edition_dated": [
+    "266 entities / 49 aggregates / 217 countries: exact match",
+    "view rows 13,300: exact match (266 x 2 x 25 dense)",
+    "explicit nulls 490: exact match, including per-indicator 208 (PCAP) + 282 (ZG)",
     "null vs true-zero semantics preserved identically (NULL = not reported, 0.0 = reported zero)"
   ],
-  "divergence": [
-    "rows 35112 vs 13300: 13300 most plausibly = one indicator x 266 entities x 50 years (266*50=13300) or two series x 25 years long-form (266*25*2); the lost scope was not recorded. This rebuild deliberately takes the full published range for both series, dense, and documents the choice.",
-    "nulls 3105 vs 490: scope-dependent (different series/year coverage).",
-    "true zeros 0 vs 5: neither chosen series contains a reported zero in 1960-2025; the recorded five zeros imply the lost selection included at least one different series. The zero/null distinction remains structurally preserved and is counted by the build gate."
+  "divergence_edition_dated": [
+    "true zeros 6 vs 5 recorded: one additional NY.GDP.MKTP.KD.ZG zero in the 2026-12-16 bulk edition vs the 2026-11-11 API edition; the recorded five were not itemized, so the added cell cannot be singled out. Reported as an edition-dated observation, not an error.",
+    "The original handoff's canonical output was API-sourced JSONL with footnotes and raw page provenance; this artifact is built from the bulk CSV zips and does not carry API footnote fields."
   ]
 }

@@ -1,10 +1,10 @@
 {
   "attach_file": "wdi-slice.duckdb",
   "build": {
-    "built_at": "2026-12-20T21:12:50Z",
+    "built_at": "2026-12-21T03:16:46Z",
     "command": "/home/inason/datapond-maintenance/datapond-build/src/datapond_build/publish.py --db data/wdi-slice.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --dataset-id wdi-slice --source-manifest evidence/source-manifest.json --data-date-range 1960-2025 --manifest-out evidence/release-manifest.json",
-    "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
-    "git_commit": "c1c7195f8b8af98a00375120f6c934ed0a493636"
+    "environment": "python 3.12.3, duckdb 1.5.5, Linux x86_64",
+    "git_commit": "350af54120a04e2103bc7abe793375432ee25005"
   },
   "coverage": {
     "data_date_range": "1960-2025"
@@ -13,16 +13,16 @@
   "dictionary_file": "DICTIONARY.md",
   "files": [
     {
-      "bytes": 3682304,
+      "bytes": 4468736,
       "name": "wdi-slice.duckdb",
       "role": "database",
-      "sha256": "082a2277db0672e7fc2304f58262b8666cecb462c989c9ca1afee1339e093d38"
+      "sha256": "87f1f2b456bf790e9d03bef603bbd465132e61f35debdfd09cec7de7e5fb7ba3"
     },
     {
-      "bytes": 1925,
+      "bytes": 2654,
       "name": "DICTIONARY.md",
       "role": "dictionary",
-      "sha256": "9307f6e2e964de3e6947e8b290de87ae4bef3f74bbd48054cc7b1296d6ff9714"
+      "sha256": "ee161eb21f89598be8b9798630735925aa7ad1e6c37aa0fdc01d2c9aebbd2acb"
     }
   ],
   "hf_repo": "Nason/wdi-slice-database",
@@ -35,16 +35,27 @@
   "schema": {
     "table_rows": {
       "entities": 266,
-      "observations": 35112,
-      "series": 2
+      "observations": 52668,
+      "series": 3
     },
     "tables": 3,
-    "total_rows": 35380
+    "total_rows": 52937
   },
   "sources": {
     "download_protocol": "HEAD (size/type/mtime) -> bounded streamed download (<1 GiB) with SHA-256 -> member inventory + per-member SHA-256, 2026-12-20. Note: the World Bank regenerates these bulk files (version suffix _372/_433 and Last-Modified change); the pinned hashes freeze this build's edition.",
-    "edition": "World Development Indicators, 'Last Updated Date' 2026-12-16 (stated inside both source files); bulk files retrieved 2026-12-20",
+    "edition": "World Development Indicators, 'Last Updated Date' 2026-12-16 (stated inside all three source files); first two bulk files retrieved 2026-12-20, NY.GDP.MKTP.KD.ZG retrieved 2026-12-21",
     "files": {
+      "API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2.zip": {
+        "bytes": 140959,
+        "last_modified": "Sun, 20 Dec 2026 19:43:59 GMT",
+        "members": {
+          "API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2_10984.csv": "19e76b1886a8dd967976c7612d3569b9b87466c1cade648df42f9473f78168c5"
+        },
+        "retrieved": "2026-12-21T03:02:30Z",
+        "server_filename": "API_NY.GDP.MKTP.KD.ZG_DS2_en_csv_v2_10984.zip",
+        "sha256": "bb44debf30be3006cd9850e2c5068f16e5ae37cc9ef7344606cfcb7fead0d52f",
+        "url": "https://api.worldbank.org/v2/en/indicator/NY.GDP.MKTP.KD.ZG?downloadformat=csv"
+      },
       "API_NY.GDP.PCAP.CD_DS2_en_csv_v2.zip": {
         "bytes": 147888,
         "last_modified": "Sun, 20 Dec 2026 19:50:45 GMT",
@@ -65,7 +76,7 @@
         "url": "https://api.worldbank.org/v2/en/indicator/SP.DYN.LE00.IN?downloadformat=csv"
       }
     },
-    "implementation_note": "Fresh implementation; no byte reproduction of the lost artifact is claimed. Reconciliation to its recorded figures: evidence/lost-artifact-reconciliation.json.",
+    "implementation_note": "The 2026-12-20 rebuild was a fresh implementation; no byte reproduction of the original artifact is claimed. The original scope is now recovered and reconciled: evidence/lost-artifact-reconciliation.json.",
     "rights_evidence": {
       "also": "https://datacatalog.worldbank.org/public-licenses",
       "date_checked": "2026-12-20",
@@ -75,24 +86,24 @@
       "required_attribution": "World Development Indicators, The World Bank. License: CC BY 4.0.",
       "terms_url": "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets"
     },
-    "scope_note": "Fresh scoped selection: the lost artifact's exact two series were not recorded. SP.DYN.LE00.IN and NY.GDP.PCAP.CD chosen as defensible, widely used series and documented as new scope. Full published year range 1960-2025, all 266 entities, dense grid.",
+    "scope_note": "Three series. SP.DYN.LE00.IN + NY.GDP.PCAP.CD (1960-2025) are the 2026-12-20 rebuild's coverage, preserved unchanged. NY.GDP.MKTP.KD.ZG added 2026-12-21 after the original artifact's handoff was recovered (original scope: NY.GDP.PCAP.CD + NY.GDP.MKTP.KD.ZG, 2000-2024); the view original_scope_2000_2024 exposes that scope. Full published year range 1960-2025, all 266 entities, dense grid.",
     "source_page": "https://datatopics.worldbank.org/world-development-indicators/"
   },
   "verified": {
-    "data_revision": "43356c577520d609027f9e428f01621669f47f46",
+    "data_revision": "dbced26c33e10ae7d403c3ff57d6e36c6b7ca869",
     "methods": {
       "DICTIONARY.md": "git-blob-sha1",
       "README.md": "git-blob-sha1",
       "release-manifest.json": "git-blob-sha1",
       "wdi-slice.duckdb": "lfs-sha256"
     },
-    "revision": "7687b14f14a3236ed0781bbd0d0f80c759f7557d",
+    "revision": "9848efc9195813bdeedf5c980164c7ee431ec9df",
     "urls": {
-      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/DICTIONARY.md",
-      "README.md": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/README.md",
-      "release-manifest.json": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/release-manifest.json",
-      "wdi-slice.duckdb": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/7687b14f14a3236ed0781bbd0d0f80c759f7557d/wdi-slice.duckdb"
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/9848efc9195813bdeedf5c980164c7ee431ec9df/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/9848efc9195813bdeedf5c980164c7ee431ec9df/README.md",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/9848efc9195813bdeedf5c980164c7ee431ec9df/release-manifest.json",
+      "wdi-slice.duckdb": "https://huggingface.co/datasets/Nason/wdi-slice-database/resolve/9848efc9195813bdeedf5c980164c7ee431ec9df/wdi-slice.duckdb"
     },
-    "verified_at": "2026-12-20T21:12:52Z"
+    "verified_at": "2026-12-21T03:16:48Z"
   }
 }
